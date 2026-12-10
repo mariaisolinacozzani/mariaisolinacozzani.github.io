@@ -361,14 +361,16 @@
     .chip[aria-pressed="true"] { background: #0a0a0d; color: #fff; border-color: #0a0a0d; }
     .filters .hint { margin-left: 8px; font-size: 14px; color: #1d1f23; }
     .field { position: relative; z-index: 1; max-width: 1240px; height: 740px; margin: 40px auto 24px; }
-    .fl { position: absolute; }
+    .pop { position: absolute; transition: transform .95s cubic-bezier(.2,.9,.25,1.12) var(--d, 0s), opacity .5s ease var(--d, 0s); }
+    .field:not(.open) .pop { opacity: 0; transform: var(--from, scale(.2)); pointer-events: none; }
+    .fl { position: relative; }
     .bob { position: relative; }
     .fw-card { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; box-shadow: 0 14px 34px rgba(10,10,13,0.22); transition: opacity .6s ease, filter .6s ease, transform .5s ease; }
     .fw-card img { display: block; width: 100%; height: auto; }
     .fw-card.dim { opacity: .16; filter: grayscale(1); }
     .fw-card.hit { transform: scale(1.08); }
     .fw-card:hover { transform: scale(1.06); }
-    .fl:hover, .fl:focus-within { z-index: 20 !important; }
+    .pop:hover, .pop:focus-within { z-index: 20 !important; }
     .fl:hover, .fl:hover .bob, .fl:focus-within, .fl:focus-within .bob { animation-play-state: paused !important; }
     .fw-cap { position: absolute; left: 0; top: 100%; margin-top: 10px; width: max-content; max-width: 240px; padding: 8px 10px; background: #0a0a0d; color: #fff; font-size: 13px; line-height: 1.35; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
     .fw-cap b { display: block; font: 600 14px var(--font-heading); }
@@ -392,7 +394,17 @@
     .sound-btn .ico-off { display: none; }
     .sound-btn[aria-pressed="true"] .ico-on { display: none; }
     .sound-btn[aria-pressed="true"] .ico-off { display: inline; }
-    @media (prefers-reduced-motion: reduce) { .fl, .bob { animation: none !important; } }
+    .works-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; min-height: 64px; padding: 0 44px; border-radius: 999px; border: 1.5px solid #0a0a0d; background: rgba(255,255,255,0.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #0a0a0d; font: 600 22px var(--font-heading); letter-spacing: .02em; cursor: pointer; animation: breathe 3.2s ease-in-out infinite; transition: opacity .5s ease, transform .5s ease, background .2s ease; }
+    .works-btn:hover { background: rgba(255,255,255,0.42); }
+    .field.open .works-btn { opacity: 0; transform: translate(-50%, -50%) scale(1.35); pointer-events: none; }
+    @keyframes breathe { 0%, 100% { box-shadow: 0 8px 24px rgba(10,10,13,0.12); } 50% { box-shadow: 0 8px 36px rgba(255,79,216,0.45); } }
+    .filters { transition: opacity .6s ease .35s; }
+    .works-closed .filters { opacity: 0; visibility: hidden; transition: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .fl, .bob, .works-btn { animation: none !important; }
+      .pop { transition: opacity .3s ease !important; }
+      .field:not(.open) .pop { transform: none; }
+    }
     @media (max-width: 760px) {
       .field { margin-top: 40px; }
       .fw-card:hover, .fw-card.hit { transform: none; }
@@ -436,7 +448,7 @@
       </nav>
     </header>
     <main id="content" role="main" tabindex="-1">
-      <section id="works" aria-label="works">
+      <section id="works" aria-label="works" class="works-closed">
         <h2 class="sr-only">works</h2>
         <div class="filters" id="filters" role="group" aria-label="filter works"></div>
         <div class="field" id="thumbs"></div>
@@ -935,8 +947,10 @@
       const article = document.getElementById(id);
       if (!article) return;
       const meta = HOME_META[id];
+      const pop = document.createElement('div');
+      pop.className = 'pop'; pop.dataset.id = id;
       const fl = document.createElement('div');
-      fl.className = 'fl'; fl.dataset.id = id;
+      fl.className = 'fl';
       const bob = document.createElement('div');
       bob.className = 'bob';
       const btn = document.createElement('button');
@@ -960,11 +974,32 @@
       cap.append(b, sp, it);
       bob.append(btn, cap);
       fl.appendChild(bob);
-      thumbsWrap.appendChild(fl);
+      pop.appendChild(fl);
+      thumbsWrap.appendChild(pop);
     });
+    const wb = document.createElement('button');
+    wb.type = 'button'; wb.className = 'works-btn'; wb.textContent = 'works';
+    wb.setAttribute('aria-label', 'show the works');
+    wb.addEventListener('click', openWorks);
+    thumbsWrap.appendChild(wb);
+    if (worksOpen) thumbsWrap.classList.add('open');
     buildFilters();
     applyFilter();
     applyLayout();
+  }
+  // All'apertura c'è solo il pulsante "works": al clic le opere escono dal centro e iniziano a fluttuare
+  let worksOpen = false, spawnY = null;
+  function openWorks() {
+    if (worksOpen) return;
+    spawnY = thumbsWrap.clientHeight / 2;
+    worksOpen = true;
+    applyLayout();
+    void thumbsWrap.offsetWidth;
+    thumbsWrap.classList.add('open');
+    const sec = document.getElementById('works');
+    if (sec) sec.classList.remove('works-closed');
+    const firstChip = filtersWrap && filtersWrap.querySelector('.chip');
+    if (firstChip) setTimeout(() => firstChip.focus({ preventScroll: true }), 300);
   }
   // Desktop: posizioni sparse su un campo largo. Telefono: due colonne sfalsate su un campo alto, movimenti più piccoli.
   const narrowMQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
@@ -981,19 +1016,21 @@
     const W = thumbsWrap.clientWidth;
     if (!W) return;
     const narrow = !!(narrowMQ && narrowMQ.matches);
-    const items = Array.from(thumbsWrap.querySelectorAll('.fl'));
+    const items = Array.from(thumbsWrap.querySelectorAll('.pop'));
     let H;
-    if (narrow) H = items.length * 100 + 260;
+    if (narrow && worksOpen) H = items.length * 100 + 260;
     else {
       const fieldTop = thumbsWrap.getBoundingClientRect().top + window.scrollY;
-      H = Math.max(440, Math.min(860, window.innerHeight - fieldTop - 16));
+      H = Math.max(narrow ? 360 : 440, Math.min(860, window.innerHeight - fieldTop - 16));
     }
     thumbsWrap.style.height = H + 'px';
     const s = narrow ? 1 : Math.max(0.55, Math.min(1, W / 1240, H / 740));
-    items.forEach((fl, i) => {
-      const meta = HOME_META[fl.dataset.id];
-      const bob = fl.querySelector('.bob');
-      const img = fl.querySelector('img');
+    const cx = W / 2, cy = spawnY != null ? spawnY : H / 2;
+    items.forEach((pop, i) => {
+      const meta = HOME_META[pop.dataset.id];
+      const fl = pop.querySelector('.fl');
+      const bob = pop.querySelector('.bob');
+      const img = pop.querySelector('img');
       const ratio = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : 0.75;
       const ax = parseAnim(meta.ax), ay = parseAnim(meta.ay);
       const w = narrow ? W * 0.42 : meta.w * s;
@@ -1004,9 +1041,11 @@
       let top = narrow ? i * 100 + M_DROP[i % M_DROP.length] : H * parseFloat(meta.top) / 100;
       left = Math.min(Math.max(left, ampX), Math.max(ampX, W - w - ampX));
       top = Math.min(Math.max(top, ampY - 40), Math.max(ampY - 40, H - h - ampY - 8));
-      fl.style.left = left.toFixed(1) + 'px';
-      fl.style.top = top.toFixed(1) + 'px';
-      fl.style.width = w.toFixed(1) + 'px';
+      pop.style.left = left.toFixed(1) + 'px';
+      pop.style.top = top.toFixed(1) + 'px';
+      pop.style.width = w.toFixed(1) + 'px';
+      pop.style.setProperty('--from', 'translate(' + (cx - left - w / 2).toFixed(1) + 'px, ' + (cy - top - h / 2).toFixed(1) + 'px) scale(0.15)');
+      pop.style.setProperty('--d', (i * 0.05).toFixed(2) + 's');
       fl.style.setProperty('--ax', ampX.toFixed(1) + 'px');
       bob.style.setProperty('--ay', ampY.toFixed(1) + 'px');
       bob.style.setProperty('--rot', (ROT[ay.name] || 2) + 'deg');
@@ -1040,12 +1079,12 @@
   }
   function applyFilter() {
     if (filtersWrap) filtersWrap.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tag === homeTag)));
-    thumbsWrap.querySelectorAll('.fl').forEach((fl) => {
-      const hit = homeTag === 'all' || HOME_META[fl.dataset.id].tags.includes(homeTag);
-      const card = fl.querySelector('.fw-card');
+    thumbsWrap.querySelectorAll('.pop').forEach((pop) => {
+      const hit = homeTag === 'all' || HOME_META[pop.dataset.id].tags.includes(homeTag);
+      const card = pop.querySelector('.fw-card');
       card.classList.toggle('dim', !hit);
       card.classList.toggle('hit', hit && homeTag !== 'all');
-      fl.style.zIndex = hit ? (homeTag === 'all' ? 1 : 10) : 0;
+      pop.style.zIndex = hit ? (homeTag === 'all' ? 1 : 10) : 0;
     });
   }
   function openWork(id, opener) {
