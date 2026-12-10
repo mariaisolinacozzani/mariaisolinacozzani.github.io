@@ -127,6 +127,84 @@
     window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(build, 150); });
     window.addEventListener('load', build);
   }
+  // ===== Vermetti liberi: escono dal pulsante "works" e girano per lo schermo =====
+  let fcv = null, fctx = null, fW = 0, fH = 0, fLast = 0;
+  const free = [];
+  function sizeFree() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fW = window.innerWidth; fH = window.innerHeight;
+    fcv.width = Math.round(fW * dpr); fcv.height = Math.round(fH * dpr);
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.spawnWorms = function (x, y) {
+    if (reduced() || fcv) return;
+    fcv = document.createElement('canvas');
+    fcv.className = 'free-cv'; fcv.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(fcv, document.querySelector('.wrap'));
+    fctx = fcv.getContext('2d');
+    sizeFree();
+    window.addEventListener('resize', sizeFree);
+    const n = fW < 760 ? 5 : 8;
+    for (let i = 0; i < n; i++) {
+      free.push({ x: x, y: y, a: (i / n) * 6.2832 + rnd(-0.3, 0.3), turn: 0, v: rnd(38, 72), len: Math.round(rnd(16, 34)), trail: [[x, y]], delay: 0.35 + i * 0.18, wig: rnd(0, 6) });
+    }
+    fLast = performance.now();
+    requestAnimationFrame(freeFrame);
+  };
+  function freeFrame(now) {
+    const dt = Math.min(0.05, (now - fLast) / 1000);
+    fLast = now;
+    fctx.clearRect(0, 0, fW, fH);
+    if (!document.body.classList.contains('is-home')) { requestAnimationFrame(freeFrame); return; }
+    const t = now / 1000, s = 3.4, rr = 2.7, heads = [], dots = [];
+    fctx.fillStyle = '#0a0a0d';
+    fctx.beginPath();
+    for (const w of free) {
+      if (w.delay > 0) { w.delay -= dt; continue; }
+      w.turn = Math.max(-1.6, Math.min(1.6, (w.turn + rnd(-1, 1) * 3 * dt) * 0.985));
+      let a = w.a + w.turn * dt;
+      const m = 70;
+      const ex = w.x < m ? 1 : (w.x > fW - m ? -1 : 0), ey = w.y < m ? 1 : (w.y > fH - m ? -1 : 0);
+      if (ex || ey) { let d = Math.atan2(ey, ex) - a; d = Math.atan2(Math.sin(d), Math.cos(d)); a += d * Math.min(1, 3 * dt); }
+      w.a = a;
+      w.x += Math.cos(a) * w.v * dt; w.y += Math.sin(a) * w.v * dt;
+      const last = w.trail[w.trail.length - 1];
+      if (Math.hypot(w.x - last[0], w.y - last[1]) >= 1) w.trail.push([w.x, w.y]);
+      // corpo: punti lungo la scia, uno ogni s pixel a partire dalla testa
+      const body = [[w.x, w.y]];
+      let need = s, i = w.trail.length - 1, px = w.x, py = w.y;
+      while (i > 0 && body.length < w.len) {
+        const q = w.trail[i - 1], d = Math.hypot(q[0] - px, q[1] - py);
+        if (d >= need) { const f = need / d; px += (q[0] - px) * f; py += (q[1] - py) * f; body.push([px, py]); need = s; }
+        else { need -= d; px = q[0]; py = q[1]; i--; }
+      }
+      if (i > 2) w.trail.splice(0, i - 2);
+      for (let k = body.length - 1; k >= 0; k--) {
+        const p = body[k], q = body[Math.min(k + 1, body.length - 1)], o = body[Math.max(k - 1, 0)];
+        let nx = -(o[1] - q[1]), ny = o[0] - q[0];
+        const nl = Math.hypot(nx, ny) || 1;
+        const off = Math.sin(k * 0.55 - t * 9 + w.wig) * s * 0.45;
+        const x = p[0] + nx / nl * off, y = p[1] + ny / nl * off;
+        const r = k === 0 ? rr * 1.35 : (k > body.length - 4 ? rr * 0.7 : rr);
+        fctx.moveTo(x + r, y); fctx.arc(x, y, r, 0, 6.2832);
+        if (k % 6 === 3) dots.push(x, y, r * 0.45);
+        if (k === 0) heads.push(x, y, r, a);
+      }
+    }
+    fctx.fill();
+    fctx.fillStyle = '#ffc400'; fctx.beginPath();
+    for (let j = 0; j < dots.length; j += 3) { fctx.moveTo(dots[j] + dots[j + 2], dots[j + 1]); fctx.arc(dots[j], dots[j + 1], dots[j + 2], 0, 6.2832); }
+    fctx.fill();
+    fctx.strokeStyle = '#0a0a0d'; fctx.lineWidth = 1; fctx.lineCap = 'round';
+    for (let j = 0; j < heads.length; j += 4) {
+      const x = heads[j], y = heads[j + 1], r = heads[j + 2], a = heads[j + 3];
+      fctx.fillStyle = '#ff4fd8'; fctx.beginPath(); fctx.arc(x, y, r * 0.62, 0, 6.2832); fctx.fill();
+      fctx.beginPath();
+      for (const sd of [-0.6, 0.6]) { fctx.moveTo(x + Math.cos(a + sd) * r, y + Math.sin(a + sd) * r); fctx.lineTo(x + Math.cos(a + sd * 0.8) * r * 2.3, y + Math.sin(a + sd * 0.8) * r * 2.3); }
+      fctx.stroke();
+    }
+    requestAnimationFrame(freeFrame);
+  }
   function init() {
     img = document.querySelector('.brand h1 img');
     if (!img) return;

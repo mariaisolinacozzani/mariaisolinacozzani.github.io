@@ -358,6 +358,7 @@
     .brand h1 { margin: 0; line-height: 0; }
     .brand h1 img { display: block; width: 100%; max-width: 620px; height: auto; }
     .name-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+    .free-cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .cater .brand h1 img { opacity: 0; }
     .tagline { margin: 0; font-size: 18px; line-height: 1.4; color: #1d1f23; }
     header.top nav { display: flex; gap: 24px; margin: 10px 0 0; }
@@ -406,11 +407,19 @@
     .works-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; min-height: 64px; padding: 0 44px; border-radius: 999px; border: 1.5px solid #0a0a0d; background: rgba(255,255,255,0.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #0a0a0d; font: 600 22px var(--font-heading); letter-spacing: .02em; cursor: pointer; animation: breathe 3.2s ease-in-out infinite; transition: opacity .5s ease, transform .5s ease, background .2s ease; }
     .works-btn:hover { background: rgba(255,255,255,0.42); }
     .field.open .works-btn { opacity: 0; transform: translate(-50%, -50%) scale(1.35); pointer-events: none; }
+    /* Bolle da calderone e scintille intorno al pulsante "works" */
+    .wb-fx { position: absolute; left: 50%; top: 50%; width: 360px; height: 280px; transform: translate(-50%, -50%); z-index: 4; pointer-events: none; transition: opacity .4s ease, visibility 0s linear 0s; }
+    .field.open .wb-fx { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
+    .wb-bub { position: absolute; top: calc(50% - 26px); width: var(--sz); height: var(--sz); margin-left: calc(var(--sz) / -2); border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 12%, rgba(255,225,250,.55) 30%, rgba(255,79,216,.25) 60%, rgba(255,196,0,.2) 82%, rgba(255,255,255,0) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 0 8px rgba(255,79,216,.3); opacity: 0; animation: wbBub var(--dur) ease-in var(--del) infinite; }
+    @keyframes wbBub { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 12% { opacity: .95; } 50% { transform: translate(var(--wx), calc(var(--rise) * -0.5)) scale(.85); } 86% { opacity: .9; transform: translate(calc(var(--wx) * -0.6), calc(var(--rise) * -1)) scale(1); } 100% { opacity: 0; transform: translate(calc(var(--wx) * -0.6), calc(var(--rise) * -1 - 6px)) scale(1.7); } }
+    .wb-spk { position: absolute; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); background: var(--c); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; animation: wbSpk var(--dur) ease-in-out var(--del) infinite; }
+    @keyframes wbSpk { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
     @keyframes breathe { 0%, 100% { box-shadow: 0 8px 24px rgba(10,10,13,0.12); } 50% { box-shadow: 0 8px 36px rgba(255,79,216,0.45); } }
     .filters { transition: opacity .6s ease .35s; }
     .works-closed .filters { opacity: 0; visibility: hidden; transition: none; }
     @media (prefers-reduced-motion: reduce) {
       .fl, .bob, .works-btn { animation: none !important; }
+      .wb-fx { display: none; }
       .pop { transition: opacity .3s ease !important; }
       .field:not(.open) .pop { transform: none; }
     }
@@ -991,6 +1000,33 @@
     wb.setAttribute('aria-label', 'show the works');
     wb.addEventListener('click', openWorks);
     thumbsWrap.appendChild(wb);
+    const fx = document.createElement('div');
+    fx.className = 'wb-fx'; fx.setAttribute('aria-hidden', 'true');
+    const R = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < 14; i++) {
+      const bub = document.createElement('span');
+      bub.className = 'wb-bub';
+      bub.style.left = R(36, 64) + '%';
+      bub.style.setProperty('--sz', R(8, 22).toFixed(0) + 'px');
+      bub.style.setProperty('--dur', R(2.6, 4.4).toFixed(2) + 's');
+      bub.style.setProperty('--del', (-R(0, 4.4)).toFixed(2) + 's');
+      bub.style.setProperty('--wx', R(-14, 14).toFixed(0) + 'px');
+      bub.style.setProperty('--rise', R(70, 125).toFixed(0) + 'px');
+      fx.appendChild(bub);
+    }
+    for (let i = 0; i < 12; i++) {
+      const spk = document.createElement('span');
+      spk.className = 'wb-spk';
+      const a = (i / 12) * Math.PI * 2 + R(-0.2, 0.2);
+      spk.style.left = 'calc(50% + ' + (Math.cos(a) * R(100, 135)).toFixed(0) + 'px)';
+      spk.style.top = 'calc(50% + ' + (Math.sin(a) * R(46, 70)).toFixed(0) + 'px)';
+      spk.style.setProperty('--sz', R(8, 16).toFixed(0) + 'px');
+      spk.style.setProperty('--c', i % 3 ? '#ffc400' : '#ffffff');
+      spk.style.setProperty('--dur', R(1.6, 2.8).toFixed(2) + 's');
+      spk.style.setProperty('--del', (-R(0, 2.8)).toFixed(2) + 's');
+      fx.appendChild(spk);
+    }
+    thumbsWrap.appendChild(fx);
     if (worksOpen) thumbsWrap.classList.add('open');
     buildFilters();
     applyFilter();
@@ -1002,6 +1038,8 @@
     if (worksOpen) return;
     spawnY = thumbsWrap.clientHeight / 2;
     worksOpen = true;
+    const wbtn = thumbsWrap.querySelector('.works-btn');
+    if (wbtn && window.spawnWorms) { const br = wbtn.getBoundingClientRect(); window.spawnWorms(br.left + br.width / 2, br.top + br.height / 2); }
     applyLayout();
     void thumbsWrap.offsetWidth;
     thumbsWrap.classList.add('open');
