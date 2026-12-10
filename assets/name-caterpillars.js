@@ -8,7 +8,7 @@
   const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const rnd = (a, b) => a + Math.random() * (b - a);
   let img, cv, ctx, worms = [], sp = 3, rad = 2.4, W = 0, H = 0, lastOp = -1, running = false;
-  const t0 = performance.now() - 12000; // si parte con il nome già formato
+  let t0 = 0; // il ciclo parte quando parte l'animazione: i bruchi entrano da sinistra
 
   function resample(loop, step) {
     const pts = loop.concat([loop[0]]), out = [loop[0]];
@@ -120,6 +120,8 @@
     ctx = cv.getContext('2d');
     if (!build()) { cv.remove(); return; }
     running = true;
+    t0 = performance.now();
+    img.style.opacity = '0'; lastOp = 0;
     requestAnimationFrame(frame);
     let tm = 0;
     window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(build, 150); });

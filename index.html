@@ -21,6 +21,13 @@
   <!-- Favicon -->
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <!-- Nome fatto di bruchi: il nome resta nascosto finché i bruchi non lo formano (non con "riduci movimento") -->
+  <script>
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('cater');
+      setTimeout(function () { if (!document.querySelector('.name-cv')) document.documentElement.classList.remove('cater'); }, 5000);
+    }
+  </script>
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -351,6 +358,7 @@
     .brand h1 { margin: 0; line-height: 0; }
     .brand h1 img { display: block; width: 100%; max-width: 620px; height: auto; }
     .name-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+    .cater .brand h1 img { opacity: 0; }
     .tagline { margin: 0; font-size: 18px; line-height: 1.4; color: #1d1f23; }
     header.top nav { display: flex; gap: 24px; margin: 10px 0 0; }
     header.top nav a { color: #0a0a0d; text-decoration: none; margin: 0; font-size: 16px; }
