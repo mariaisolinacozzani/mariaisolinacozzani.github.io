@@ -350,6 +350,7 @@
     .brand { display: flex; flex-direction: column; gap: 12px; flex: 1 1 520px; max-width: 700px; }
     .brand h1 { margin: 0; line-height: 0; }
     .brand h1 img { display: block; width: 100%; max-width: 620px; height: auto; }
+    .name-cv { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
     .tagline { margin: 0; font-size: 18px; line-height: 1.4; color: #1d1f23; }
     header.top nav { display: flex; gap: 24px; margin: 10px 0 0; }
     header.top nav a { color: #0a0a0d; text-decoration: none; margin: 0; font-size: 16px; }
@@ -438,7 +439,7 @@
   <div class="wrap">
     <header class="top">
       <div class="brand">
-        <h1><img src="assets/name-sabrina.svg" alt="maria isolina cozzani" width="620" height="56"></h1>
+        <h1><img src="assets/name-sabrina.svg" alt="maria isolina cozzani" width="620" height="64"></h1>
         <p class="tagline">violinist, composer-performer and multimedia artist — live performance, installations, records and audiovisual works.</p>
       </div>
       <nav aria-label="primary">
@@ -1339,5 +1340,7 @@
   // Handle hash changes
   window.addEventListener('hashchange', handleRoute);
   </script>
+  <!-- Il nome fatto di bruchi (animazione di 30 s; con "riduci movimento" resta fermo) -->
+  <script src="assets/name-caterpillars.js" defer></script>
 </body>
 </html>
