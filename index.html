@@ -375,11 +375,11 @@
     .field:not(.open) .pop { opacity: 0; transform: var(--from, scale(.2)); pointer-events: none; }
     .fl { position: relative; }
     .bob { position: relative; }
-    .fw-card { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; box-shadow: 0 14px 34px rgba(10,10,13,0.22); transition: opacity .6s ease, filter .6s ease, transform .5s ease; }
+    .fw-card { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; box-shadow: 0 0 0 1px rgba(255,79,216,0.45), 0 0 22px 5px rgba(255,79,216,0.5), 0 14px 34px rgba(10,10,13,0.22); transition: opacity .6s ease, filter .6s ease, transform .5s ease; }
     .fw-card img { display: block; width: 100%; height: auto; }
     .fw-card.dim { opacity: .16; filter: grayscale(1); }
     .fw-card.hit { transform: scale(1.08); }
-    .fw-card:hover { transform: scale(1.06); }
+    .fw-card:hover { transform: scale(1.06); box-shadow: 0 0 0 1px rgba(255,79,216,0.7), 0 0 30px 8px rgba(255,79,216,0.7), 0 14px 34px rgba(10,10,13,0.22); }
     .pop:hover, .pop:focus-within { z-index: 20 !important; }
     .fl:hover, .fl:hover .bob, .fl:focus-within, .fl:focus-within .bob { animation-play-state: paused !important; }
     .fw-cap { position: absolute; left: 0; top: 100%; margin-top: 10px; width: max-content; max-width: 240px; padding: 8px 10px; background: #0a0a0d; color: #fff; font-size: 13px; line-height: 1.35; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
@@ -407,11 +407,11 @@
     .works-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; min-height: 64px; padding: 0 44px; border-radius: 999px; border: 1.5px solid #0a0a0d; background: rgba(255,255,255,0.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #0a0a0d; font: 600 22px var(--font-heading); letter-spacing: .02em; cursor: pointer; animation: breathe 3.2s ease-in-out infinite; transition: opacity .5s ease, transform .5s ease, background .2s ease; }
     .works-btn:hover { background: rgba(255,255,255,0.42); }
     .field.open .works-btn { opacity: 0; transform: translate(-50%, -50%) scale(1.35); pointer-events: none; }
-    /* Bolle da calderone e scintille intorno al pulsante "works" */
-    .wb-fx { position: absolute; left: 50%; top: 50%; width: 360px; height: 280px; transform: translate(-50%, -50%); z-index: 4; pointer-events: none; transition: opacity .4s ease, visibility 0s linear 0s; }
+    /* Stelle e brillantini intorno al pulsante "works" */
+    .wb-fx { position: absolute; left: 50%; top: 50%; width: 460px; height: 320px; transform: translate(-50%, -50%); z-index: 4; pointer-events: none; transition: opacity .4s ease, visibility 0s linear 0s; }
     .field.open .wb-fx { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
-    .wb-bub { position: absolute; top: calc(50% - 26px); width: var(--sz); height: var(--sz); margin-left: calc(var(--sz) / -2); border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 12%, rgba(255,225,250,.55) 30%, rgba(255,79,216,.25) 60%, rgba(255,196,0,.2) 82%, rgba(255,255,255,0) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 0 8px rgba(255,79,216,.3); opacity: 0; animation: wbBub var(--dur) ease-in var(--del) infinite; }
-    @keyframes wbBub { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 12% { opacity: .95; } 50% { transform: translate(var(--wx), calc(var(--rise) * -0.5)) scale(.85); } 86% { opacity: .9; transform: translate(calc(var(--wx) * -0.6), calc(var(--rise) * -1)) scale(1); } 100% { opacity: 0; transform: translate(calc(var(--wx) * -0.6), calc(var(--rise) * -1 - 6px)) scale(1.7); } }
+    .wb-gl { position: absolute; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); border-radius: 50%; background: var(--c); box-shadow: 0 0 6px 1px var(--c); opacity: 0; animation: wbGl var(--dur) ease-in-out var(--del) infinite; }
+    @keyframes wbGl { 0%, 100% { opacity: 0; transform: scale(.3); } 40% { opacity: 1; transform: scale(1.2); } 60% { opacity: .2; transform: scale(.6); } 75% { opacity: .9; transform: scale(1); } }
     .wb-spk { position: absolute; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); background: var(--c); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; animation: wbSpk var(--dur) ease-in-out var(--del) infinite; }
     @keyframes wbSpk { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
     @keyframes breathe { 0%, 100% { box-shadow: 0 8px 24px rgba(10,10,13,0.12); } 50% { box-shadow: 0 8px 36px rgba(255,79,216,0.45); } }
@@ -456,7 +456,7 @@
   <div class="wrap">
     <header class="top">
       <div class="brand">
-        <h1><img src="assets/name-sabrina.svg" alt="maria isolina cozzani" width="620" height="64"></h1>
+        <h1><img src="assets/name-sabrina.svg?v=3" alt="maria isolina cozzani" width="620" height="64"></h1>
         <p class="tagline">violinist, composer-performer and multimedia artist — live performance, installations, records and audiovisual works.</p>
       </div>
       <nav aria-label="primary">
@@ -979,6 +979,7 @@
       img.onerror = () => {
         const yt = article.dataset.yt || (article.dataset.ytList || '').split(',')[0].trim();
         if (yt && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = getYouTubeThumb(yt); }
+        else pop.style.display = 'none';
       };
       img.addEventListener('load', layoutSoon);
       img.src = posterFor(article);
@@ -1003,28 +1004,30 @@
     const fx = document.createElement('div');
     fx.className = 'wb-fx'; fx.setAttribute('aria-hidden', 'true');
     const R = (a, b) => a + Math.random() * (b - a);
-    for (let i = 0; i < 14; i++) {
-      const bub = document.createElement('span');
-      bub.className = 'wb-bub';
-      bub.style.left = R(36, 64) + '%';
-      bub.style.setProperty('--sz', R(8, 22).toFixed(0) + 'px');
-      bub.style.setProperty('--dur', R(2.6, 4.4).toFixed(2) + 's');
-      bub.style.setProperty('--del', (-R(0, 4.4)).toFixed(2) + 's');
-      bub.style.setProperty('--wx', R(-14, 14).toFixed(0) + 'px');
-      bub.style.setProperty('--rise', R(70, 125).toFixed(0) + 'px');
-      fx.appendChild(bub);
-    }
-    for (let i = 0; i < 12; i++) {
+    const FX_COLORS = ['#ffc400', '#ff4fd8', '#ffffff', '#ffe45c', '#ff4fd8'];
+    for (let i = 0; i < 26; i++) {
       const spk = document.createElement('span');
       spk.className = 'wb-spk';
-      const a = (i / 12) * Math.PI * 2 + R(-0.2, 0.2);
-      spk.style.left = 'calc(50% + ' + (Math.cos(a) * R(100, 135)).toFixed(0) + 'px)';
-      spk.style.top = 'calc(50% + ' + (Math.sin(a) * R(46, 70)).toFixed(0) + 'px)';
-      spk.style.setProperty('--sz', R(8, 16).toFixed(0) + 'px');
-      spk.style.setProperty('--c', i % 3 ? '#ffc400' : '#ffffff');
-      spk.style.setProperty('--dur', R(1.6, 2.8).toFixed(2) + 's');
-      spk.style.setProperty('--del', (-R(0, 2.8)).toFixed(2) + 's');
+      const a = (i / 26) * Math.PI * 2 + R(-0.15, 0.15), ring = i % 2 ? R(1.0, 1.25) : R(1.35, 1.75);
+      spk.style.left = 'calc(50% + ' + (Math.cos(a) * 95 * ring).toFixed(0) + 'px)';
+      spk.style.top = 'calc(50% + ' + (Math.sin(a) * 48 * ring).toFixed(0) + 'px)';
+      spk.style.setProperty('--sz', R(8, 20).toFixed(0) + 'px');
+      spk.style.setProperty('--c', FX_COLORS[i % FX_COLORS.length]);
+      spk.style.setProperty('--dur', R(1.4, 2.6).toFixed(2) + 's');
+      spk.style.setProperty('--del', (-R(0, 2.6)).toFixed(2) + 's');
       fx.appendChild(spk);
+    }
+    for (let i = 0; i < 40; i++) {
+      const gl = document.createElement('span');
+      gl.className = 'wb-gl';
+      const a = R(0, Math.PI * 2), ring = R(0.95, 2.1);
+      gl.style.left = 'calc(50% + ' + (Math.cos(a) * 100 * ring).toFixed(0) + 'px)';
+      gl.style.top = 'calc(50% + ' + (Math.sin(a) * 52 * ring).toFixed(0) + 'px)';
+      gl.style.setProperty('--sz', R(2, 4.5).toFixed(1) + 'px');
+      gl.style.setProperty('--c', FX_COLORS[(i + 1) % FX_COLORS.length]);
+      gl.style.setProperty('--dur', R(0.9, 1.9).toFixed(2) + 's');
+      gl.style.setProperty('--del', (-R(0, 1.9)).toFixed(2) + 's');
+      fx.appendChild(gl);
     }
     thumbsWrap.appendChild(fx);
     if (worksOpen) thumbsWrap.classList.add('open');
@@ -1080,7 +1083,7 @@
       const img = pop.querySelector('img');
       const ratio = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : 0.75;
       const ax = parseAnim(meta.ax), ay = parseAnim(meta.ay);
-      const w = narrow ? W * 0.42 : meta.w * s;
+      const w = narrow ? W * 0.44 : meta.w * s * 1.15;
       const h = w * ratio;
       const ampX = AMP[ax.name] * (narrow ? 0.16 : s);
       const ampY = AMP[ay.name] * (narrow ? 0.3 : s);
@@ -1387,6 +1390,6 @@
   window.addEventListener('hashchange', handleRoute);
   </script>
   <!-- Il nome fatto di bruchi (animazione di 30 s; con "riduci movimento" resta fermo) -->
-  <script src="assets/name-caterpillars.js" defer></script>
+  <script src="assets/name-caterpillars.js?v=5" defer></script>
 </body>
 </html>
