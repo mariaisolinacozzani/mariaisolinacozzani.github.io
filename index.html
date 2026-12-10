@@ -340,11 +340,90 @@
     }
     .es-sal-list { margin: 0 0 4px; padding-left: 18px; font-size: 15px; line-height: 1.75; }
     .es-sal-list li { margin-bottom: 10px; }
+    /* ===== Home 2026 — opere fluttuanti, filtri, trailer come sfondo ===== */
+    .home-video, .home-veil, .home-veil-top { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .home-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .home-veil { background: rgba(249,248,245,0.35); }
+    .home-veil-top { bottom: auto; height: 260px; background: linear-gradient(rgba(249,248,245,0.85), rgba(249,248,245,0)); }
+    body:not(.is-home) .home-video, body:not(.is-home) .home-veil, body:not(.is-home) .home-veil-top, body:not(.is-home) .sound-btn { display: none; }
+    header.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; margin: 8px 0 18px; position: relative; z-index: 2; }
+    .brand { display: flex; flex-direction: column; gap: 12px; flex: 1 1 520px; max-width: 700px; }
+    .brand h1 { margin: 0; line-height: 0; }
+    .brand h1 img { display: block; width: 100%; max-width: 620px; height: auto; }
+    .tagline { margin: 0; font-size: 18px; line-height: 1.4; color: #1d1f23; }
+    header.top nav { display: flex; gap: 24px; margin: 10px 0 0; }
+    header.top nav a { color: #0a0a0d; text-decoration: none; margin: 0; font-size: 16px; }
+    header.top nav a[aria-current="page"]::after { width: 100%; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; position: relative; z-index: 2; }
+    .chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(10,10,13,0.35); background: rgba(255,255,255,0.6); color: #0a0a0d; font: 600 15px var(--font-heading); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .chip span { font-weight: 500; opacity: .7; }
+    .chip:hover { border-color: var(--brand-pink); }
+    .chip[aria-pressed="true"] { background: #0a0a0d; color: #fff; border-color: #0a0a0d; }
+    .filters .hint { margin-left: auto; font-size: 14px; color: #0a0a0d; }
+    .field { position: relative; z-index: 1; max-width: 1240px; height: 740px; margin: 64px auto 40px; }
+    .fl { position: absolute; }
+    .bob { position: relative; }
+    .fw-card { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; box-shadow: 0 14px 34px rgba(10,10,13,0.22); transition: opacity .6s ease, filter .6s ease, transform .5s ease; }
+    .fw-card img { display: block; width: 100%; height: auto; }
+    .fw-card.dim { opacity: .16; filter: grayscale(1); }
+    .fw-card.hit { transform: scale(1.08); }
+    .fw-card:hover { transform: scale(1.06); }
+    .fl:hover, .fl:focus-within { z-index: 20 !important; }
+    .fl:hover, .fl:hover .bob, .fl:focus-within, .fl:focus-within .bob { animation-play-state: paused !important; }
+    .fw-cap { position: absolute; left: 0; top: 100%; margin-top: 10px; width: max-content; max-width: 240px; padding: 8px 10px; background: #0a0a0d; color: #fff; font-size: 13px; line-height: 1.35; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+    .fw-cap b { display: block; font: 600 14px var(--font-heading); }
+    .fw-cap i { display: block; font-style: normal; color: var(--brand-pink); }
+    .fl:hover .fw-cap, .fl:focus-within .fw-cap { opacity: 1; }
+    @keyframes fx1 { from { transform: translateX(-90px); } to { transform: translateX(90px); } }
+    @keyframes fx2 { from { transform: translateX(-140px); } to { transform: translateX(140px); } }
+    @keyframes fx3 { from { transform: translateX(-190px); } to { transform: translateX(190px); } }
+    @keyframes fy1 { from { transform: translateY(-60px) rotate(-2deg); } to { transform: translateY(60px) rotate(2deg); } }
+    @keyframes fy2 { from { transform: translateY(-90px) rotate(2.5deg); } to { transform: translateY(90px) rotate(-2.5deg); } }
+    @keyframes fy3 { from { transform: translateY(-120px) rotate(-3deg); } to { transform: translateY(120px) rotate(3deg); } }
+    .fw-modal { position: fixed; inset: 0; z-index: 100; background: rgba(249,248,245,0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .fw-modal[hidden] { display: none; }
+    .fw-dialog { width: 100%; max-width: 760px; max-height: 90vh; overflow: auto; background: #fff; border: 1.5px solid #0a0a0d; display: flex; flex-wrap: wrap; }
+    .fw-dialog > img { flex: 1 1 300px; width: 300px; min-height: 300px; max-height: 460px; object-fit: cover; display: block; }
+    .fw-body { flex: 1 1 320px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .fw-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .fw-tags { margin: 0; padding-top: 4px; font: 600 13px var(--font-heading); letter-spacing: .06em; text-transform: uppercase; color: #a3127f; }
+    .fw-close { width: 44px; height: 44px; margin: -10px -10px 0 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .fw-body h2 { margin: 0; font: 700 28px/1.1 var(--font-heading); color: #0a0a0d; }
+    .fw-meta { margin: 0; color: #5a5f66; font-size: 15px; }
+    .fw-desc { margin: 0; font-size: 16px; line-height: 1.5; }
+    .fw-more { margin-top: 8px; font: 600 15px var(--font-heading); color: #0a0a0d; text-decoration: underline; text-underline-offset: 3px; }
+    .sound-btn { position: fixed; right: 24px; bottom: 24px; z-index: 50; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #0a0a0d; color: #fff; font: 600 14px var(--font-heading); cursor: pointer; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(10,10,13,0.25); }
+    .sound-btn .ico-off { display: none; }
+    .sound-btn[aria-pressed="true"] .ico-on { display: none; }
+    .sound-btn[aria-pressed="true"] .ico-off { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .fl, .bob { animation: none !important; } }
+    @keyframes fx1m { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+    @keyframes fx2m { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+    @keyframes fx3m { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+    @keyframes fy1m { from { transform: translateY(-18px) rotate(-2deg); } to { transform: translateY(18px) rotate(2deg); } }
+    @keyframes fy2m { from { transform: translateY(-26px) rotate(2.5deg); } to { transform: translateY(26px) rotate(-2.5deg); } }
+    @keyframes fy3m { from { transform: translateY(-34px) rotate(-3deg); } to { transform: translateY(34px) rotate(3deg); } }
+    @media (max-width: 760px) {
+      .field { margin-top: 40px; }
+      .fw-card:hover, .fw-card.hit { transform: none; }
+      .fw-cap { max-width: 170px; }
+      .filters .hint { display: none; }
+      .sound-btn { right: 14px; bottom: 14px; }
+    }
   </style>
 </head>
 <body>
   <!-- Sfondo — texture iridescente/olografica statica (decorativo) -->
   <div class="site-bg" aria-hidden="true"></div>
+  <!-- Home: trailer di "Steps to be taken in case of death:" come sfondo (parte da 0:31, poi loop intero) -->
+  <video class="home-video" id="home-video" src="assets/steps_to_be_taken/steps-trailer-web.mp4" poster="assets/steps_to_be_taken/steps-trailer-poster.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <div class="home-veil" aria-hidden="true"></div>
+  <div class="home-veil-top" aria-hidden="true"></div>
+  <button type="button" class="sound-btn" id="sound-btn" aria-pressed="false" aria-label="turn the trailer sound on">
+    <svg class="ico-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg>
+    <svg class="ico-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 9l5 6"></path><path d="M22 9l-5 6"></path></svg>
+    <span>sound on</span>
+  </button>
   <!-- Fallback se JS è disabilitato -->
   <noscript>
     <style>
@@ -355,8 +434,11 @@
   </noscript>
 
   <div class="wrap">
-    <header>
-      <h1>maria isolina cozzani</h1>
+    <header class="top">
+      <div class="brand">
+        <h1><img src="assets/name-sabrina.svg" alt="maria isolina cozzani" width="620" height="56"></h1>
+        <p class="tagline">violinist, composer-performer and multimedia artist — live performance, installations, records and audiovisual works.</p>
+      </div>
       <nav aria-label="primary">
         <a href="#works">works</a>
         <a href="#bio">bio</a>
@@ -366,7 +448,8 @@
     <main id="content" role="main" tabindex="-1">
       <section id="works" aria-label="works">
         <h2 class="sr-only">works</h2>
-        <div class="gallery grid thumbs" id="thumbs"></div>
+        <div class="filters" id="filters" role="group" aria-label="filter works"></div>
+        <div class="field" id="thumbs"></div>
       </section>
       <section id="work-detail" class="work-detail" hidden></section>
       <section id="bio" hidden>
@@ -726,6 +809,8 @@
     </footer>
   </div>
 
+  <div class="fw-modal" id="fw-modal" hidden></div>
+
   <!-- JSON-LD base (puoi espandere con il tuo dominio) -->
   <script type="application/ld+json">
   {
@@ -808,23 +893,217 @@
     }
     return a;
   }
-  // Build the gallery from works data
+  // ===== Home 2026: opere fluttuanti con filtri, scheda e trailer di sfondo =====
+  const HOME_TAGS = [['all', 'all works'], ['live', 'live'], ['installations', 'installations'], ['records', 'records'], ['audiovisual', 'audiovisual']];
+  const HOME_META = {
+    'ecologie-sonore': { t: "ecologie sonore", y: "2026", m: "residency, 4 site-specific concerts", tags: ["live"], x: "3%", top: "6%", w: 230, ax: "fx2 23s ease-in-out -4s", ay: "fy1 13s ease-in-out -2s",
+      d: "Artistic residency in Liguria with site-specific concerts, workshops and guided listening in Genova, Santa Margherita Ligure, San Rocco di Camogli and Sori. Supported by Culture Moves Europe / Goethe-Institut. Recordings coming soon." },
+    'violin-algorithm-duet': { t: "Violin and Algorithm Duet", y: "2025", m: "improvised duo for violin and algorithm", tags: ["live"], x: "24%", top: "2%", w: 200, ax: "fx1 17s ease-in-out -9s", ay: "fy2 19s ease-in-out -5s",
+      d: "An improvised duo between violin and a machine-listening, concatenative-synthesis algorithm by Matteo Traverso. The violin first improvises alone, providing the sound material; then the algorithm's playback follows the violin's musical decisions." },
+    'exoplanet': { t: "Exoplanet — Inopia", y: "2025", m: "album with the collective Inopia", tags: ["records"], x: "41%", top: "5%", w: 190, ax: "fx3 29s ease-in-out -12s", ay: "fy1 15s ease-in-out -8s",
+      d: "A sonic exploration of human existence in an age of global crises: composition and improvisation merged with ambient and drone, widening jazz into a social and reflective art form." },
+    'what-is-left': { t: "what is left, what there grows", y: "2025", m: "self-reactive sound installation", tags: ["installations"], x: "60%", top: "3%", w: 230, ax: "fx2 21s ease-in-out -6s", ay: "fy2 17s ease-in-out -11s",
+      d: "A self-reactive environment of multichannel sound, upcycled trash speakers, small robots and discarded technology. Finalist at MA/IN Matera Intermedia Festival 2025." },
+    'lavish-trio': { t: "Dump and Die — Lavish Trio", y: "2023", m: "album · with Sol Jang and Kim Kamilla Jäger", tags: ["records"], x: "81%", top: "8%", w: 170, ax: "fx1 19s ease-in-out -3s", ay: "fy3 23s ease-in-out -14s",
+      d: "Improvising trio of piano, violin and cello: sound-based improvisation, jazz and repetitive patterns that turn around a central theme in a chamber-music setting." },
+    'artemide': { t: "art&mide — the evocation of Ἄρτεμις", y: "2023", m: "performance with reactive visuals", tags: ["live", "audiovisual"], x: "15%", top: "38%", w: 200, ax: "fx3 27s ease-in-out -7s", ay: "fy1 12s ease-in-out -9s",
+      d: "An iterative audiovisual installation and a sound performance with generative video that reacts to movement and audio. Developed with Matteo Traverso." },
+    'locked-outputs': { t: "locked:outputs", y: "2020", m: "explorative video game", tags: ["audiovisual"], x: "33%", top: "42%", w: 180, ax: "fx2 20s ease-in-out -13s", ay: "fy3 21s ease-in-out -6s",
+      d: "Explorative video game made during the 2020 lockdown with Traverso and De Negri: glitchy 3D models and original audio tracks packed into a navigable experience. Gameplay on YouTube." },
+    'solo-livingroom': { t: "Solo, in the living room", y: "2023", m: "music for poems by Andrea Van der Kuil", tags: ["live"], x: "48%", top: "36%", w: 210, ax: "fx1 18s ease-in-out -10s", ay: "fy2 18s ease-in-out -3s",
+      d: "A listening session: poems chosen from Andrea Van der Kuil's book in plein site, translated into music and movement around the tension between making and destroying." },
+    '1142km': { t: "1142 km", y: "2021", m: "live recording, self-released", tags: ["records"], x: "67%", top: "40%", w: 170, ax: "fx3 31s ease-in-out -18s", ay: "fy1 14s ease-in-out -12s",
+      d: "A 27-minute free improvisation on an audio score of voice mails, recorded as a travel journal on a car trip from Santa Margherita Ligure to Arnhem." },
+    'studio-sul-plasma': { t: "Studio sul plasma", y: "2019", m: "audio-reactive visuals, baritone violin", tags: ["audiovisual"], x: "84%", top: "44%", w: 190, ax: "fx2 22s ease-in-out -5s", ay: "fy2 20s ease-in-out -16s",
+      d: "A 3D audio-reactive particle system emulating plasma, driven by scratched baritone-violin sounds re-elaborated with filters." },
+    'isln': { t: "ISLN — geography of sounds", y: "2023", m: "16 musicians in 4 islands of sound", tags: ["live", "installations"], x: "14%", top: "64%", w: 150, ax: "fx1 16s ease-in-out -8s", ay: "fy1 15s ease-in-out -1s",
+      d: "Final concert of the MMus research at ArtEZ: an imaginary constellation of sounding islands that opens a new space and time for improvisation." },
+    'edera': { t: "Edera", y: "2023", m: "album", tags: ["records"], x: "34%", top: "72%", w: 210, ax: "fx2 24s ease-in-out -17s", ay: "fy1 13s ease-in-out -7s",
+      d: "Like ivy growing on ruins, the album draws on nostalgia and the decaying forts of Genoa to give a new face to the past." },
+    'steps-to-be-taken': { t: "Steps to be taken in case of death:", y: "2019", m: "audio-video installation", tags: ["installations"], x: "62%", top: "70%", w: 220, ax: "fx3 28s ease-in-out -2s", ay: "fy2 17s ease-in-out -10s",
+      d: "A surgical operation on a violin, staged in an operating theatre with Matteo Traverso: visual, gestural and sound elements where reality and fiction intermingle." }
+  };
+  let homeTag = 'all';
+  let lastOpener = null;
+  const fwModal = document.getElementById('fw-modal');
+  const filtersWrap = document.getElementById('filters');
+  const quick = (a) => a.replace(/(-?\d+(?:\.\d+)?)s/g, (m, n) => (parseFloat(n) * 0.45).toFixed(1) + 's');
+  const tagLine = (meta) => meta.tags.join(' · ') + (meta.y ? ' · ' + meta.y : '');
+  function posterFor(article) {
+    if (article.dataset.poster) {
+      try { return new URL(article.dataset.poster, document.baseURI).href; } catch (e) { return article.dataset.poster; }
+    }
+    if (POSTER_OVERRIDES[article.id]) return POSTER_OVERRIDES[article.id];
+    if (article.dataset.yt || article.dataset.ytList) return getYouTubeThumb(article.dataset.yt || article.dataset.ytList.split(',')[0].trim());
+    return '';
+  }
+  // Build the floating works from works data
   function buildGallery() {
     thumbsWrap.innerHTML = '';
     if (!worksSection) return;
-    const desiredOrder = [
-      'ecologie-sonore', 'violin-algorithm-duet', 'what-is-left', 'exoplanet', 'lavish-trio',
-      'isln', 'artemide', 'solo-livingroom', 'edera', '1142km', 'locked-outputs',
-      'studio-sul-plasma', 'steps-to-be-taken'
-    ];
-    const orderMap = new Map(desiredOrder.map((id, i) => [id, i]));
-    const articles = Array.from(worksSection.querySelectorAll('article'))
-      .sort((a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999));
-    articles.forEach((a, idx) => {
-      const el = buildThumb(a);
-      const img = el.querySelector('img');
-      if (idx < 2 && img) img.setAttribute('fetchpriority', 'high'); // boost LCP prime due
-      thumbsWrap.appendChild(el);
+    Object.keys(HOME_META).forEach((id) => {
+      const article = document.getElementById(id);
+      if (!article) return;
+      const meta = HOME_META[id];
+      const fl = document.createElement('div');
+      fl.className = 'fl'; fl.dataset.id = id;
+      fl.style.left = meta.x; fl.style.top = meta.top; fl.style.width = meta.w + 'px';
+      fl.style.animation = quick(meta.ax) + ' infinite alternate';
+      const bob = document.createElement('div');
+      bob.className = 'bob';
+      bob.style.animation = quick(meta.ay) + ' infinite alternate';
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'fw-card';
+      btn.setAttribute('aria-label', meta.t + ' — ' + [meta.y, meta.m].filter(Boolean).join(', '));
+      const img = document.createElement('img');
+      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.onerror = () => {
+        const yt = article.dataset.yt || (article.dataset.ytList || '').split(',')[0].trim();
+        if (yt && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = getYouTubeThumb(yt); }
+      };
+      img.src = posterFor(article);
+      btn.appendChild(img);
+      btn.addEventListener('click', () => openWork(id, btn));
+      const cap = document.createElement('div');
+      cap.className = 'fw-cap'; cap.setAttribute('aria-hidden', 'true');
+      const b = document.createElement('b'); b.textContent = meta.t;
+      const sp = document.createElement('span'); sp.textContent = meta.m;
+      const it = document.createElement('i'); it.textContent = tagLine(meta);
+      cap.append(b, sp, it);
+      bob.append(btn, cap);
+      fl.appendChild(bob);
+      thumbsWrap.appendChild(fl);
+    });
+    buildFilters();
+    applyFilter();
+    applyLayout();
+  }
+  // Desktop: posizioni sparse su un campo largo. Telefono: due colonne sfalsate su un campo alto, movimenti più piccoli.
+  const narrowMQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  const M_LEFT = [3, 53, 6, 50, 2, 55, 5, 51, 3, 54, 7, 50, 4];
+  const M_DROP = [0, 40, 10, 45, 5, 35, 15, 40, 0, 45, 10, 30, 5];
+  function applyLayout() {
+    const narrow = !!(narrowMQ && narrowMQ.matches);
+    const items = Array.from(thumbsWrap.querySelectorAll('.fl'));
+    items.forEach((fl, i) => {
+      const meta = HOME_META[fl.dataset.id];
+      const bob = fl.querySelector('.bob');
+      if (narrow) {
+        fl.style.left = M_LEFT[i % M_LEFT.length] + '%';
+        fl.style.top = (i * 100 + M_DROP[i % M_DROP.length]) + 'px';
+        fl.style.width = '42%';
+        fl.style.animation = quick(meta.ax).replace(/^(fx\d)/, '$1m') + ' infinite alternate';
+        bob.style.animation = quick(meta.ay).replace(/^(fy\d)/, '$1m') + ' infinite alternate';
+      } else {
+        fl.style.left = meta.x; fl.style.top = meta.top; fl.style.width = meta.w + 'px';
+        fl.style.animation = quick(meta.ax) + ' infinite alternate';
+        bob.style.animation = quick(meta.ay) + ' infinite alternate';
+      }
+    });
+    thumbsWrap.style.height = narrow ? (items.length * 100 + 260) + 'px' : '';
+  }
+  if (narrowMQ) {
+    if (narrowMQ.addEventListener) narrowMQ.addEventListener('change', applyLayout);
+    else if (narrowMQ.addListener) narrowMQ.addListener(applyLayout);
+  }
+  function buildFilters() {
+    if (!filtersWrap) return;
+    filtersWrap.innerHTML = '';
+    const ids = Object.keys(HOME_META).filter((id) => document.getElementById(id));
+    HOME_TAGS.forEach(([tag, label]) => {
+      const n = tag === 'all' ? ids.length : ids.filter((id) => HOME_META[id].tags.includes(tag)).length;
+      const chip = document.createElement('button');
+      chip.type = 'button'; chip.className = 'chip'; chip.dataset.tag = tag;
+      chip.append(label + ' ');
+      const c = document.createElement('span'); c.textContent = n; chip.appendChild(c);
+      chip.addEventListener('click', () => { homeTag = tag; applyFilter(); });
+      filtersWrap.appendChild(chip);
+    });
+    const hint = document.createElement('span');
+    hint.className = 'hint'; hint.textContent = 'hover to read · click to open';
+    filtersWrap.appendChild(hint);
+  }
+  function applyFilter() {
+    if (filtersWrap) filtersWrap.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tag === homeTag)));
+    thumbsWrap.querySelectorAll('.fl').forEach((fl) => {
+      const hit = homeTag === 'all' || HOME_META[fl.dataset.id].tags.includes(homeTag);
+      const card = fl.querySelector('.fw-card');
+      card.classList.toggle('dim', !hit);
+      card.classList.toggle('hit', hit && homeTag !== 'all');
+      fl.style.zIndex = hit ? (homeTag === 'all' ? 1 : 10) : 0;
+    });
+  }
+  function openWork(id, opener) {
+    const article = document.getElementById(id), meta = HOME_META[id];
+    if (!article || !meta || !fwModal) return;
+    lastOpener = opener || null;
+    fwModal.innerHTML = '';
+    const dlg = document.createElement('div');
+    dlg.className = 'fw-dialog';
+    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', meta.t);
+    const src = posterFor(article);
+    if (src) { const img = document.createElement('img'); img.src = src; img.alt = meta.t; dlg.appendChild(img); }
+    const body = document.createElement('div'); body.className = 'fw-body';
+    const top = document.createElement('div'); top.className = 'fw-top';
+    const tags = document.createElement('p'); tags.className = 'fw-tags'; tags.textContent = tagLine(meta);
+    const close = document.createElement('button');
+    close.type = 'button'; close.className = 'fw-close'; close.setAttribute('aria-label', 'close');
+    close.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0a0d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+    close.addEventListener('click', closeWork);
+    top.append(tags, close);
+    const h = document.createElement('h2'); h.textContent = meta.t;
+    const m = document.createElement('p'); m.className = 'fw-meta'; m.textContent = meta.m;
+    const d = document.createElement('p'); d.className = 'fw-desc'; d.textContent = meta.d;
+    const more = document.createElement('a'); more.className = 'fw-more'; more.href = `#work/${id}`; more.textContent = 'open the full project page →';
+    body.append(top, h, m, d, more);
+    dlg.appendChild(body);
+    fwModal.appendChild(dlg);
+    fwModal.hidden = false;
+    close.focus();
+  }
+  function closeWork() {
+    if (!fwModal || fwModal.hidden) return;
+    fwModal.hidden = true;
+    fwModal.innerHTML = '';
+    if (lastOpener && document.body.classList.contains('is-home')) lastOpener.focus();
+    lastOpener = null;
+  }
+  if (fwModal) fwModal.addEventListener('click', (e) => { if (e.target === fwModal) closeWork(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWork(); });
+  // Trailer di sfondo: parte da 0:31, poi il loop riparte da 0:00; audio solo con il pulsante
+  const homeVideo = document.getElementById('home-video');
+  const soundBtn = document.getElementById('sound-btn');
+  const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let videoReady = false, soundOn = false;
+  function playHome() {
+    if (!homeVideo || !videoReady || !document.body.classList.contains('is-home')) return;
+    if (reducedMotion() && !soundOn) return;
+    const pr = homeVideo.play();
+    if (pr && pr.catch) pr.catch(() => {});
+  }
+  function setHome(on) {
+    document.body.classList.toggle('is-home', on);
+    if (!on) closeWork();
+    if (!homeVideo) return;
+    if (on) playHome(); else homeVideo.pause();
+  }
+  function initHomeMedia() {
+    if (!homeVideo) return;
+    homeVideo.muted = true;
+    const startAt = () => {
+      if (videoReady) return;
+      try { homeVideo.currentTime = 31; } catch (e) {}
+      videoReady = true;
+      playHome();
+    };
+    if (homeVideo.readyState >= 1) startAt(); else homeVideo.addEventListener('loadedmetadata', startAt, { once: true });
+    if (soundBtn) soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      homeVideo.muted = !soundOn;
+      if (soundOn && homeVideo.paused) { const pr = homeVideo.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      soundBtn.setAttribute('aria-label', soundOn ? 'turn the trailer sound off' : 'turn the trailer sound on');
+      soundBtn.querySelector('span').textContent = soundOn ? 'sound off' : 'sound on';
     });
   }
   // Create embed iframe for videos
@@ -877,6 +1156,7 @@
   }
   // Show top-level section (works, bio, contact)
   function showTop(section) {
+    setHome(section === 'works');
     ['works', 'bio', 'contact'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.hidden = (id !== section);
@@ -895,6 +1175,7 @@
   function showWork(slug, focus) {
     const article = document.getElementById(slug);
     if (!article) { showTop('works'); return; }
+    setHome(false);
     document.body.classList.add('is-detail');
     const detailEl = document.getElementById('work-detail');
     detailEl.removeAttribute('hidden');
@@ -995,6 +1276,7 @@
   // Initialize everything when DOM is ready
   document.addEventListener('DOMContentLoaded', () => {
     buildGallery();
+    initHomeMedia();
     handleRoute();
     initNavInstant();
     hardenExternalLinks();
