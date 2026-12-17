@@ -246,6 +246,17 @@
     /* Contact */
     .contact-line { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--txt); }
     .icon-mail { width: 18px; height: 18px; fill: var(--accent); }
+    /* Contact: scritte verdi con aura scintillante */
+    #contact { padding: 28px 10px 40px; }
+    #contact h2, #mail a { position: relative; display: inline-block; background: linear-gradient(100deg, #5fb812 0%, #7ed321 36%, #c9ff7e 50%, #7ed321 64%, #5fb812 100%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: auraShimmer 3.2s linear infinite, auraGlow 2.4s ease-in-out infinite; }
+    @keyframes auraShimmer { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+    @keyframes auraGlow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(126,211,33,0.8)) drop-shadow(0 0 12px rgba(255,79,216,0.35)); } 50% { filter: drop-shadow(0 0 9px rgba(170,255,90,0.95)) drop-shadow(0 0 24px rgba(255,79,216,0.6)); } }
+    #contact h2 { display: block; width: fit-content; margin-bottom: 30px; padding: 0 4px; }
+    #contact .contact-line { position: relative; gap: 18px; }
+    #contact .icon-mail { width: 50px; height: 50px; stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; animation: auraGlow 2.4s ease-in-out infinite; }
+    #mail a { font: 700 32px/1.2 var(--font-heading); letter-spacing: .01em; text-decoration: none; padding: 2px 4px; }
+    @media (max-width: 760px) { #mail a { font-size: 21px; } #contact .icon-mail { width: 38px; height: 38px; } #contact .contact-line { gap: 12px; } }
+    @media (prefers-reduced-motion: reduce) { #contact h2, #mail a, #contact .icon-mail { animation: none; filter: drop-shadow(0 0 6px rgba(126,211,33,0.8)); } }
     footer { margin: 44px 0 12px; font-size: 13px; color: var(--muted); }
     /* Performance */
     #works-data, #bio, #contact { content-visibility: auto; contain-intrinsic-size: 1px 1000px; }
@@ -1374,6 +1385,24 @@
       a.setAttribute('rel', rel.join(' '));
     });
   }
+  // Stelline e brillantini intorno a un elemento (usa .wb-spk e .wb-gl del pulsante "works")
+  function addSparkles(host, nStar, nGlit, topMin, topMax) {
+    if (!host || reducedMotion()) return;
+    const COLORS = ['#ffc400', '#ff4fd8', '#ffffff', '#b6f27a', '#ff4fd8'];
+    const R = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < nStar + nGlit; i++) {
+      const star = i < nStar, el = document.createElement('span');
+      el.className = star ? 'wb-spk' : 'wb-gl';
+      el.setAttribute('aria-hidden', 'true');
+      el.style.left = R(-6, 106).toFixed(1) + '%';
+      el.style.top = R(topMin, topMax).toFixed(1) + '%';
+      el.style.setProperty('--sz', (star ? R(8, 18) : R(2, 4.5)).toFixed(1) + 'px');
+      el.style.setProperty('--c', COLORS[i % COLORS.length]);
+      el.style.setProperty('--dur', (star ? R(1.4, 2.6) : R(0.9, 1.9)).toFixed(2) + 's');
+      el.style.setProperty('--del', (-R(0, 2.6)).toFixed(2) + 's');
+      host.appendChild(el);
+    }
+  }
   // Email obfuscation (semplice)
   function injectMail() {
     const m = 'mariacozzani' + '@' + 'gmail.com';
@@ -1417,6 +1446,8 @@
     initNavInstant();
     hardenExternalLinks();
     injectMail();
+    addSparkles(document.querySelector('#contact h2'), 8, 16, -40, 140);
+    addSparkles(document.querySelector('#contact .contact-line'), 18, 32, -45, 145);
   });
   // Handle hash changes
   window.addEventListener('hashchange', handleRoute);
