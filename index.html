@@ -400,7 +400,6 @@
     .chip span { font-weight: 500; opacity: .7; }
     .chip:hover { border-color: var(--brand-pink); }
     .chip[aria-pressed="true"] { background: #0a0a0d; color: #fff; border-color: #0a0a0d; }
-    .filters .hint { margin-left: 8px; font-size: 14px; color: #1d1f23; }
     .field { position: relative; z-index: 1; max-width: 1240px; height: 740px; margin: 40px auto 24px; }
     .pop { position: absolute; transition: transform .95s cubic-bezier(.2,.9,.25,1.12) var(--d, 0s), opacity .5s ease var(--d, 0s); }
     .field:not(.open) .pop { opacity: 0; transform: var(--from, scale(.2)); pointer-events: none; }
@@ -458,7 +457,6 @@
       .field { margin-top: 40px; }
       .fw-card:hover, .fw-card.hit { transform: none; }
       .fw-cap { max-width: 170px; }
-      .filters .hint { display: none; }
       .sound-btn { right: 14px; bottom: 14px; }
     }
   </style>
@@ -1156,9 +1154,6 @@
       chip.addEventListener('click', () => { homeTag = tag; applyFilter(); });
       filtersWrap.appendChild(chip);
     });
-    const hint = document.createElement('span');
-    hint.className = 'hint'; hint.textContent = 'hover to read · click to open';
-    filtersWrap.appendChild(hint);
   }
   function applyFilter() {
     if (filtersWrap) filtersWrap.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tag === homeTag)));
