@@ -31,7 +31,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
   <style>
     :root {
       --txt: #0a0a0d;
@@ -214,7 +214,7 @@
     .photo-grid img, .media-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; border: 1px solid var(--border); }
     .media-grid .span-3 { grid-column: 1/-1; }
     /* Bio */
-    #bio { --aside: 260px; }
+    #bio { --aside: 300px; }
     #bio .bio-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
     #bio .bio-aside h2 { margin: 0 0 8px; }
     #bio .bio-aside .small { font-size: 12px; }
@@ -228,6 +228,21 @@
       #bio .bio-content { column-count: 2; column-gap: 28px; column-fill: balance; }
       #bio .bio-content p { break-inside: avoid; }
     }
+    /* Bio: foto in cornice stile Freundschaftsbuch */
+    .fb-photo { position: relative; margin: 34px 16px 12px 22px; max-width: 280px; }
+    .fb-frame { position: relative; padding: 14px 14px 16px; background: radial-gradient(circle, #ffc9ef 1.6px, transparent 2.2px) 0 0 / 13px 13px, #fffdf6; border: 9px solid transparent; border-image: repeating-linear-gradient(45deg, #ff4fd8 0 9px, #ffc400 9px 18px, #8fd3ff 18px 27px, #b6f27a 27px 36px) 9; transform: rotate(-2.2deg); box-shadow: 0 12px 26px rgba(10,10,13,0.18); }
+    .fb-frame img { display: block; width: 100%; height: auto; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(10,10,13,0.12); }
+    .fb-tape { position: absolute; top: -18px; width: 92px; height: 26px; z-index: 2; box-shadow: 0 2px 4px rgba(10,10,13,0.12); }
+    .fb-tape-l { left: -16px; transform: rotate(-32deg); background: repeating-linear-gradient(90deg, rgba(255,79,216,0.6) 0 8px, rgba(255,255,255,0.6) 8px 16px); }
+    .fb-tape-r { right: -22px; transform: rotate(28deg); background: repeating-linear-gradient(90deg, rgba(255,196,0,0.7) 0 8px, rgba(255,255,255,0.6) 8px 16px); }
+    .fb-d { position: absolute; z-index: 3; pointer-events: none; height: auto; }
+    .fb-d1 { top: -22px; right: 26%; width: 32px; transform: rotate(12deg); }
+    .fb-d2 { bottom: 26px; left: -16px; width: 36px; transform: rotate(-12deg); }
+    .fb-d3 { top: 38%; right: -24px; width: 26px; }
+    .fb-d4 { bottom: 30px; right: -14px; width: 22px; transform: rotate(-16deg); }
+    .fb-d5 { top: 30%; left: -20px; width: 30px; }
+    .fb-d6 { top: -26px; left: 30%; width: 18px; transform: rotate(-8deg); }
+    .fb-photo figcaption { margin-top: 18px; text-align: center; font: 19px/1.2 'Gochi Hand', 'Comic Sans MS', cursive; color: #1d1f23; transform: rotate(-1.5deg); }
     /* Contact */
     .contact-line { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--txt); }
     .icon-mail { width: 18px; height: 18px; fill: var(--accent); }
@@ -477,6 +492,20 @@
           <aside class="bio-aside">
             <h2>bio</h2>
             <p class="muted small">Extended CV and photos available on request.</p>
+            <figure class="fb-photo">
+              <div class="fb-frame">
+                <span class="fb-tape fb-tape-l" aria-hidden="true"></span>
+                <span class="fb-tape fb-tape-r" aria-hidden="true"></span>
+                <img src="assets/bio/maria-portrait.jpg" alt="Portrait of Maria Isolina Cozzani" width="626" height="662" loading="lazy" decoding="async">
+                <svg class="fb-d fb-d1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 2.9 4.8 6.4 4.6c2.1-.1 3.7 1.2 4.6 2.8.9-1.6 2.5-2.9 4.6-2.8 3.5.2 5.6 3.8 4 7.3C19.5 16.4 12 21 12 21z" fill="#ff4fd8" stroke="#0a0a0d" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                <svg class="fb-d fb-d2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffc400" stroke="#0a0a0d" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                <svg class="fb-d fb-d3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" fill="#8fd3ff" stroke="#0a0a0d" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                <svg class="fb-d fb-d4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 2.9 4.8 6.4 4.6c2.1-.1 3.7 1.2 4.6 2.8.9-1.6 2.5-2.9 4.6-2.8 3.5.2 5.6 3.8 4 7.3C19.5 16.4 12 21 12 21z" fill="#ffc9ef" stroke="#0a0a0d" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                <svg class="fb-d fb-d5" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19c6 2.5 15-1 15-7.5 0-4.5-5.5-6.5-8.5-3.2-2.2 2.4-.8 6.2 3.2 5.2" fill="none" stroke="#0a0a0d" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg class="fb-d fb-d6" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" fill="#ffc400" stroke="#0a0a0d" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+              <figcaption>photo: Frederik Taubenheim</figcaption>
+            </figure>
           </aside>
           <div class="bio-content">
             <p><strong>Maria Isolina Cozzani</strong> (b. 1994, Ludwigsburg) is an Italian-German violinist, composer-performer and multimedia artist based in Cologne. Working at the edges of free improvisation, electroacoustic performance and installation, she explores the timbral extremes of the violin, spectral and granular resynthesis, and spatial sound in 4–8-channel and site-responsive setups. Her practice often brings in audio-reactive objects and upcycled technologies, assembling fragile yet vibrant ecosystems where sound, bodies and space shape one another.</p>
