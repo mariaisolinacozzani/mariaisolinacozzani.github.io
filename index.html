@@ -264,11 +264,33 @@
     .wp-intro { max-width: 640px; margin: 0 0 34px; font-size: 16px; line-height: 1.6; color: #1d1f23; }
     .wp-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 34px; }
     .wp-item { margin: 0; width: calc((100% - 68px) / 3); }
-    .wp-img { display: block; box-shadow: 0 0 0 1px rgba(255,79,216,0.45), 0 0 22px 5px rgba(255,79,216,0.5), 0 14px 34px rgba(10,10,13,0.22); transition: transform .4s ease, box-shadow .4s ease; }
+    .wp-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(255,79,216,0.45), 0 0 22px 5px rgba(255,79,216,0.5), 0 14px 34px rgba(10,10,13,0.22); transition: transform .4s ease, box-shadow .4s ease; }
     .wp-img:hover, .wp-img:focus-visible { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 0 0 1px rgba(255,79,216,0.7), 0 0 34px 9px rgba(255,79,216,0.65), 0 18px 40px rgba(10,10,13,0.26); }
     .wp-img img { display: block; width: 100%; height: auto; }
     .wp-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
-    .wp-name { font: 600 18px var(--font-heading); letter-spacing: .02em; }
+    .wp-name { display: block; font: 600 18px/1.2 var(--font-heading); letter-spacing: .02em; }
+    .wp-res { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .wp-zoom { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 999px; background: rgba(255,255,255,0.88); color: #0a0a0d; font: 600 12px var(--font-heading); box-shadow: 0 4px 12px rgba(10,10,13,0.2); opacity: .85; transition: opacity .2s ease, background .2s ease, color .2s ease; }
+    .wp-zoom svg { width: 14px; height: 14px; }
+    .wp-img:hover .wp-zoom, .wp-img:focus-visible .wp-zoom { opacity: 1; background: var(--brand-pink); color: #fff; }
+    /* Finestra con lente d'ingrandimento */
+    .wp-lb { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 56px 20px 20px; background: rgba(10,10,13,0.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .wp-lb[hidden] { display: none; }
+    .wp-lb-box { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; }
+    .wp-lb-stage { position: relative; line-height: 0; touch-action: none; box-shadow: 0 0 0 1px rgba(255,79,216,0.55), 0 0 44px 8px rgba(255,79,216,0.45); }
+    .wp-lb-img { display: block; max-width: min(1100px, calc(100vw - 40px)); max-height: calc(100vh - 170px); width: auto; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+    @media (hover: hover) and (pointer: fine) { .wp-lb-stage { cursor: none; } }
+    .wp-lb-lens { position: absolute; left: 0; top: 0; width: var(--ls, 230px); height: var(--ls, 230px); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #ff4fd8, 0 0 26px 6px rgba(255,79,216,0.6), 0 12px 30px rgba(0,0,0,0.45); background-color: #0a0a0d; background-repeat: no-repeat; pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .15s ease, transform .15s ease; }
+    .wp-lb-lens.on { opacity: 1; transform: scale(1); }
+    .wp-lb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; color: #fff; text-align: center; }
+    .wp-lb-bar b { font: 600 18px var(--font-heading); }
+    .wp-lb-res { margin-left: 8px; font-size: 13px; color: rgba(255,255,255,0.7); }
+    .wp-lb-hint { font-size: 14px; color: #ffc9ef; }
+    .wp-lb .wp-buy { background: #fff; color: #0a0a0d; }
+    .wp-lb .wp-buy:hover, .wp-lb .wp-buy:focus-visible { background: var(--brand-pink); color: #fff; }
+    .wp-lb-close { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.12); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .wp-lb-close:hover, .wp-lb-close:focus-visible { background: var(--brand-pink); }
+    @media (max-width: 600px) { .wp-lb-lens { --ls: 160px; } }
     .wp-buy { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: #0a0a0d; color: #fff; font: 600 14px var(--font-heading); text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(10,10,13,0.2); transition: background .2s ease, box-shadow .2s ease; }
     .wp-buy:hover, .wp-buy:focus-visible { background: var(--brand-pink); color: #fff; box-shadow: 0 6px 24px rgba(255,79,216,0.55); }
     .wp-note { margin: 44px 0 0; font-size: 13px; color: var(--muted); }
@@ -550,35 +572,35 @@
       </section>
       <section id="wallpapers" hidden>
         <h2>wallpapers</h2>
-        <p class="wp-intro">Digital paintings to keep on your screen. Each wallpaper is a high-resolution file for 1&nbsp;€ — pay and download instantly via Payhip.</p>
+        <p class="wp-intro">Each wallpaper is a high-resolution file, up to 4960&nbsp;×&nbsp;3508&nbsp;px, for 1&nbsp;€ — pay and download instantly via Payhip. Click on a painting and zoom in to explore the details.</p>
         <div class="wp-grid">
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/kGtDB" target="_blank" rel="noopener" aria-label="blu — buy on Payhip"><img src="assets/wallpapers/blu.jpg" alt="blu — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">blu</span><a class="wp-buy" href="https://payhip.com/b/kGtDB" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/blu.jpg" data-name="blu" data-res="4960 × 3508 px" data-buy="https://payhip.com/b/kGtDB" aria-label="blu: open and zoom in"><img src="assets/wallpapers/blu.jpg" alt="blu — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">blu</span><span class="wp-res">4960 × 3508 px</span></span><a class="wp-buy" href="https://payhip.com/b/kGtDB" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/6PlVh" target="_blank" rel="noopener" aria-label="dsrt — buy on Payhip"><img src="assets/wallpapers/dsrt.jpg" alt="dsrt — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">dsrt</span><a class="wp-buy" href="https://payhip.com/b/6PlVh" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/dsrt.jpg" data-name="dsrt" data-res="4960 × 3508 px" data-buy="https://payhip.com/b/6PlVh" aria-label="dsrt: open and zoom in"><img src="assets/wallpapers/dsrt.jpg" alt="dsrt — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">dsrt</span><span class="wp-res">4960 × 3508 px</span></span><a class="wp-buy" href="https://payhip.com/b/6PlVh" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/SaLX1" target="_blank" rel="noopener" aria-label="lil — buy on Payhip"><img src="assets/wallpapers/lil.jpg" alt="lil — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">lil</span><a class="wp-buy" href="https://payhip.com/b/SaLX1" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/lil.jpg" data-name="lil" data-res="4960 × 3508 px" data-buy="https://payhip.com/b/SaLX1" aria-label="lil: open and zoom in"><img src="assets/wallpapers/lil.jpg" alt="lil — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">lil</span><span class="wp-res">4960 × 3508 px</span></span><a class="wp-buy" href="https://payhip.com/b/SaLX1" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/qAd4g" target="_blank" rel="noopener" aria-label="majesticflds — buy on Payhip"><img src="assets/wallpapers/majesticflds.jpg" alt="majesticflds — digital painting by Maria Isolina Cozzani" width="1000" height="706" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">majesticflds</span><a class="wp-buy" href="https://payhip.com/b/qAd4g" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/majesticflds.jpg" data-name="majesticflds" data-res="1756 × 1240 px" data-buy="https://payhip.com/b/qAd4g" aria-label="majesticflds: open and zoom in"><img src="assets/wallpapers/majesticflds.jpg" alt="majesticflds — digital painting by Maria Isolina Cozzani" width="1000" height="706" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">majesticflds</span><span class="wp-res">1756 × 1240 px</span></span><a class="wp-buy" href="https://payhip.com/b/qAd4g" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/2EYCU" target="_blank" rel="noopener" aria-label="pnkins — buy on Payhip"><img src="assets/wallpapers/pnkins.jpg" alt="pnkins — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">pnkins</span><a class="wp-buy" href="https://payhip.com/b/2EYCU" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/pnkins.jpg" data-name="pnkins" data-res="4960 × 3508 px" data-buy="https://payhip.com/b/2EYCU" aria-label="pnkins: open and zoom in"><img src="assets/wallpapers/pnkins.jpg" alt="pnkins — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">pnkins</span><span class="wp-res">4960 × 3508 px</span></span><a class="wp-buy" href="https://payhip.com/b/2EYCU" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/k5fqn" target="_blank" rel="noopener" aria-label="snkers — buy on Payhip"><img src="assets/wallpapers/snkers.jpg" alt="snkers — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">snkers</span><a class="wp-buy" href="https://payhip.com/b/k5fqn" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/snkers.jpg" data-name="snkers" data-res="4960 × 3508 px" data-buy="https://payhip.com/b/k5fqn" aria-label="snkers: open and zoom in"><img src="assets/wallpapers/snkers.jpg" alt="snkers — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">snkers</span><span class="wp-res">4960 × 3508 px</span></span><a class="wp-buy" href="https://payhip.com/b/k5fqn" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
           <figure class="wp-item">
-            <a class="wp-img" href="https://payhip.com/b/BU3v4" target="_blank" rel="noopener" aria-label="vonb — buy on Payhip"><img src="assets/wallpapers/vonb.jpg" alt="vonb — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"></a>
-            <figcaption><span class="wp-name">vonb</span><a class="wp-buy" href="https://payhip.com/b/BU3v4" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
+            <button type="button" class="wp-img" data-zoom="assets/wallpapers/zoom/vonb.jpg" data-name="vonb" data-res="4960 × 3508 px" data-buy="https://payhip.com/b/BU3v4" aria-label="vonb: open and zoom in"><img src="assets/wallpapers/vonb.jpg" alt="vonb — digital painting by Maria Isolina Cozzani" width="1000" height="707" loading="lazy" decoding="async"><span class="wp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>zoom in</span></button>
+            <figcaption><span><span class="wp-name">vonb</span><span class="wp-res">4960 × 3508 px</span></span><a class="wp-buy" href="https://payhip.com/b/BU3v4" target="_blank" rel="noopener">buy · 1 €</a></figcaption>
           </figure>
         </div>
         <p class="wp-note">Payments and downloads are handled by Payhip; EU VAT may be added at checkout.</p>
@@ -1441,6 +1463,71 @@
       host.appendChild(el);
     }
   }
+  // Wallpapers: finestra grande con lente d'ingrandimento (mouse o dito)
+  function initWallpaperZoom() {
+    const btns = document.querySelectorAll('.wp-img[data-zoom]');
+    if (!btns.length) return;
+    const lb = document.createElement('div');
+    lb.className = 'wp-lb'; lb.hidden = true;
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button type="button" class="wp-lb-close" aria-label="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>' +
+      '<div class="wp-lb-box"><div class="wp-lb-stage"><img class="wp-lb-img" alt=""><div class="wp-lb-lens" aria-hidden="true"></div></div>' +
+      '<div class="wp-lb-bar"><span><b class="wp-lb-name"></b><span class="wp-lb-res"></span></span><span class="wp-lb-hint"></span><a class="wp-buy wp-lb-buy" target="_blank" rel="noopener">buy · 1 €</a></div></div>';
+    document.body.appendChild(lb);
+    const img = lb.querySelector('.wp-lb-img'), lens = lb.querySelector('.wp-lb-lens'), stage = lb.querySelector('.wp-lb-stage');
+    const hover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    lb.querySelector('.wp-lb-hint').textContent = hover ? 'move over the painting to magnify' : 'touch and drag on the painting to magnify';
+    let opener = null, zoomSrc = '', ready = false;
+    function open(btn) {
+      opener = btn;
+      const thumb = btn.querySelector('img');
+      zoomSrc = btn.dataset.zoom; ready = false;
+      img.src = thumb.currentSrc || thumb.src; img.alt = thumb.alt;
+      lens.style.backgroundImage = 'url("' + img.src + '")';
+      const hi = new Image();
+      hi.onload = () => { if (zoomSrc !== btn.dataset.zoom) return; img.src = zoomSrc; lens.style.backgroundImage = 'url("' + zoomSrc + '")'; ready = true; };
+      hi.src = zoomSrc;
+      lb.querySelector('.wp-lb-name').textContent = btn.dataset.name;
+      lb.querySelector('.wp-lb-res').textContent = btn.dataset.res;
+      lb.querySelector('.wp-lb-buy').href = btn.dataset.buy;
+      lb.setAttribute('aria-label', btn.dataset.name);
+      lb.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      lb.querySelector('.wp-lb-close').focus();
+    }
+    function close() {
+      if (lb.hidden) return;
+      lb.hidden = true; lens.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      if (opener) opener.focus();
+      opener = null;
+    }
+    function move(e) {
+      const r = img.getBoundingClientRect();
+      const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
+      const y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+      const ls = lens.offsetWidth, half = ls / 2;
+      const nat = img.naturalWidth || r.width;
+      const f = Math.min(Math.max(nat / r.width, 2), 3);   // ingrandimento 2×–3×
+      const lift = e.pointerType === 'touch' ? half + 30 : 0; // col dito la lente sta sopra il dito
+      lens.style.transform = '';
+      lens.style.left = (x - half) + 'px';
+      lens.style.top = (y - half - lift) + 'px';
+      lens.style.backgroundSize = (r.width * f) + 'px ' + (r.height * f) + 'px';
+      lens.style.backgroundPosition = (half - x * f) + 'px ' + (half - y * f) + 'px';
+      lens.classList.add('on');
+    }
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { stage.setPointerCapture(e.pointerId); move(e); } });
+    stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons || e.pressure) move(e); });
+    stage.addEventListener('pointerleave', () => lens.classList.remove('on'));
+    stage.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') lens.classList.remove('on'); });
+    stage.addEventListener('pointercancel', () => lens.classList.remove('on'));
+    img.addEventListener('dragstart', (e) => e.preventDefault());
+    btns.forEach((b) => b.addEventListener('click', () => open(b)));
+    lb.querySelector('.wp-lb-close').addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('wp-lb-box')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
   // Email obfuscation (semplice)
   function injectMail() {
     const m = 'mariacozzani' + '@' + 'gmail.com';
@@ -1486,6 +1573,7 @@
     injectMail();
     addSparkles(document.querySelector('#contact h2'), 8, 16, -40, 140);
     addSparkles(document.querySelector('#wallpapers h2'), 8, 16, -40, 140);
+    initWallpaperZoom();
     addSparkles(document.querySelector('#contact .contact-line'), 18, 32, -45, 145);
   });
   // Handle hash changes
